@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הודעה ללוחם/ת</title>
+  <style>
+    :root{
+      --teal:#0F766E;
+      --pink:#9D174D;
+      --blue:#1E3A8A;
+      --yellow:#A16207;
+      --cream:#FFFDF7;
+      --dark:#0F172A;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      direction:rtl;
+      background:linear-gradient(180deg,#0F766E 0%,#1E3A8A 48%,#9D174D 100%);
+      color:#fff;
+    }
+    .app{
+      max-width:560px;
+      margin:0 auto;
+      min-height:100vh;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .glass{
+      border-radius:30px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      box-shadow:0 16px 40px rgba(0,0,0,.18);
+      padding:18px;
+    }
+    .header-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      padding:8px 14px;
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+    h1{margin:0;font-size:2.3rem;line-height:1.15}
+    .header-text{
+      margin-top:10px;
+      font-size:19px;
+      line-height:1.8;
+      color:rgba(255,255,255,.94);
+    }
+    .hero{
+      border-radius:24px;
+      background:rgba(255,255,255,.15);
+      padding:10px 14px;
+      font-size:3rem;
+      box-shadow:0 8px 18px rgba(0,0,0,.14);
+      flex-shrink:0;
+    }
+    .support-card{
+      border-radius:22px;
+      background:rgba(255,255,255,.10);
+      padding:14px;
+      font-size:18px;
+      line-height:1.85;
+      color:#fff;
+      margin-bottom:10px;
+    }
+    .main-panel{
+      border-radius:30px;
+      background:var(--cream);
+      color:var(--dark);
+      box-shadow:0 18px 36px rgba(0,0,0,.18);
+      padding:18px;
+    }
+    .mode-grid,.actions,.tool-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .btn{
+      border:none;
+      border-radius:26px;
+      padding:18px 16px;
+      font-size:22px;
+      font-weight:700;
+      color:#fff;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(0,0,0,.14);
+      font-family:inherit;
+    }
+    .btn:active,.small-btn:active,.color-btn:active,.sticker-btn:active{transform:scale(.98)}
+    .card{
+      border-radius:24px;
+      background:#fff;
+      padding:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,.05);
+      margin-bottom:16px;
+    }
+    .soft-card{
+      border-radius:24px;
+      background:#f8fafc;
+      padding:18px;
+      margin-bottom:16px;
+    }
+    .label{
+      display:block;
+      font-size:18px;
+      font-weight:700;
+      color:#475569;
+      margin-bottom:10px;
+    }
+    .prompt-btn{
+      width:100%;
+      border:1px solid #E2E8F0;
+      border-radius:18px;
+      padding:16px;
+      font-size:17px;
+      font-weight:700;
+      background:#fff;
+      color:var(--dark);
+      text-align:right;
+      cursor:pointer;
+      margin-bottom:8px;
+      font-family:inherit;
+    }
+    .prompt-btn.active{
+      background:var(--blue);
+      border-color:var(--blue);
+      color:#fff;
+    }
+    input,textarea{
+      width:100%;
+      border-radius:22px;
+      border:1px solid #cbd5e1;
+      padding:18px;
+      font-size:21px;
+      color:#1f2937;
+      outline:none;
+      font-family:inherit;
+      background:#fff;
+    }
+    textarea{
+      min-height:240px;
+      line-height:1.95;
+      resize:vertical;
+    }
+    .helper,.body-text,.preview-text,.footer{
+      font-size:18px;
+      line-height:1.9;
+      color:#475569;
+    }
+    .dashed{
+      border-radius:24px;
+      border:2px dashed var(--yellow);
+      background:#fffaf0;
+      padding:18px;
+      margin-bottom:16px;
+    }
+    .dashed-title{
+      font-size:20px;
+      font-weight:700;
+      color:var(--pink);
+    }
+    .section-title{
+      font-size:22px;
+      font-weight:700;
+      color:var(--blue);
+      margin-bottom:8px;
+    }
+    .tool-title{
+      font-size:20px;
+      font-weight:700;
+      color:var(--blue);
+      margin-bottom:10px;
+    }
+    .colors{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .color-btn{
+      width:44px;height:44px;border-radius:50%;
+      border:4px solid #fff;cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,.1);
+    }
+    .color-btn.active{border-color:var(--dark)}
+    .small-btn{
+      border:none;border-radius:18px;padding:14px;
+      font-size:17px;font-weight:700;color:#fff;
+      cursor:pointer;font-family:inherit;
+    }
+    .stickers{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:14px 0;
+    }
+    .sticker-btn{
+      border:1px solid #E2E8F0;
+      background:#f8fafc;
+      border-radius:18px;
+      padding:10px 12px;
+      font-size:30px;
+      cursor:pointer;
+    }
+    .canvas-wrap{
+      overflow:hidden;
+      border-radius:26px;
+      border:4px solid #E2E8F0;
+      background:#fff;
+      margin-top:8px;
+    }
+    canvas{
+      display:block;
+      width:100%;
+      height:300px;
+      touch-action:none;
+      background:#fff;
+    }
+    .preview-banner{
+      border-radius:28px;
+      padding:20px;
+      color:#fff;
+      box-shadow:0 16px 28px rgba(0,0,0,.16);
+      background:linear-gradient(135deg,var(--teal),var(--blue));
+    }
+    .preview-row{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .preview-icon{
+      border-radius:18px;
+      background:rgba(255,255,255,.15);
+      padding:12px;
+      font-size:34px;
+      line-height:1;
+    }
+    .preview-small{
+      font-size:15px;
+      color:rgba(255,255,255,.82);
+    }
+    .preview-big{
+      font-size:2rem;
+      font-weight:700;
+      margin-top:4px;
+    }
+    .letter-box{
+      margin-top:16px;
+      border-radius:24px;
+      background:#fff;
+      padding:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,.05);
+    }
+    .letter-content{
+      font-size:22px;
+      line-height:2.1;
+      color:#1f2937;
+      white-space:pre-wrap;
+    }
+    .list{margin:0;padding-right:22px}
+    .list li{
+      font-size:19px;
+      line-height:1.95;
+      color:#475569;
+      margin-bottom:6px;
+    }
+    .save-note{
+      margin-top:16px;
+      border-radius:18px;
+      background:#f8fafc;
+      padding:14px;
+      text-align:center;
+      font-size:17px;
+      font-weight:700;
+      color:#475569;
+    }
+    .footer{
+      border-radius:28px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      padding:18px;
+      text-align:center;
+      color:rgba(255,255,255,.94);
+    }
+    @media (max-width:480px){
+      .app{padding:12px}
+      h1{font-size:2rem}
+      .mode-grid,.actions,.tool-grid{grid-template-columns:1fr}
+      .btn{font-size:20px}
+      .header-text,.helper,.body-text,.footer,.support-card{font-size:18px}
+      input,textarea{font-size:19px}
+      .letter-content{font-size:20px}
+      .sticker-btn{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="badge">❤️ למשפחות אנשי המילואים | חירום</div>
+          <h1>הודעה ללוחם/ת</h1>
+          <div class="header-text">מקום לכתוב ולצייר מסר של אהבה, בית, געגוע וחיזוק — לשמירה ולשליחה מהטלפון.</div>
+        </div>
+        <div class="hero">💌</div>
+      </div>
+    </header>
+
+    <section class="glass">
+      <div class="section-title" style="color:white;margin-bottom:10px">מה ההודעה יכולה להחזיק?</div>
+      <div class="support-card">💔 געגוע, דאגה, עייפות וחוסר ודאות — בלי להעמיס על הלוחם/ת.</div>
+      <div class="support-card">🏠 תחושת בית, קרבה, שייכות וזיכרון משפחתי קטן שאפשר לקחת לדרך.</div>
+      <div class="support-card">🎨 ציור קטן, לב, סמל משפחתי או צבע שמרגיש כמו חיבוק מרחוק.</div>
+    </section>
+
+    <main class="main-panel" id="mainPanel"></main>
+
+    <footer class="footer">גם בתקופה של געגוע, עומס וחוסר ודאות — כמה מילים מצוירות או כתובות יכולות להיות חיבוק שנוסע רחוק.</footer>
+  </div>
+
+<script>
+const guidedPrompts = [
+  "מה חשוב לי שהלוחם/ת שלי ירגיש/תרגיש ממני עכשיו?",
+  "איזה זיכרון משפחתי נותן לנו כוח גם מרחוק?",
+  "מה אני רוצה לומר על געגוע, גאווה ואהבה בלי להכביד?",
+  "איזה מסר קטן של בית, יציבות ותקווה אני רוצה לשלוח?",
+  "מה הייתי רוצה להזכיר לו/לה על הכוחות שכבר יש בו/בה?"
+];
+const stickers = ["❤️","🏠","🌈","⭐","🫶","🌻","☀️","💙","🕊️","🎗️"];
+const colors = ["#0F766E","#9D174D","#1E3A8A","#A16207","#F97316","#7C3AED","#111827","#FFFFFF"];
+
+let mode = "guided";
+let selectedPrompt = 0;
+let toName = "";
+let fromName = "";
+let message = "";
+let showPreview = false;
+let tool = "brush";
+let brushColor = colors[0];
+let brushSize = 6;
+let saveNote = "";
+
+const palette = { teal:"#0F766E", pink:"#9D174D", blue:"#1E3A8A", yellow:"#A16207", cream:"#FFFDF7", dark:"#0F172A" };
+const mainPanel = document.getElementById("mainPanel");
+
+let canvas = null;
+let wrap = null;
+let drawing = false;
+let lastPoint = null;
+let drawingDataUrl = null;
+
+function helperText(){
+  return mode === "guided"
+    ? "אפשר לכתוב כמה משפטים בלבד: אהבה, חיזוק, זיכרון, בית, גאווה, תקווה."
+    : "אפשר לכתוב חופשי, כמו שהלב מבקש עכשיו.";
+}
+
+function buildLetterText(){
+  const hello = toName ? "ל" + toName + "," : "ללוחם/ת היקר/ה שלי,";
+  const sign = fromName ? "\n\nבאהבה,\n" + fromName : "\n\nבאהבה גדולה,";
+  return hello + "\n\n" + (message || "כאן יופיע המסר שכתבתם.") + sign;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function saveStateFromInputs(){
+  const toEl = document.getElementById("toName");
+  const fromEl = document.getElementById("fromName");
+  const msgEl = document.getElementById("message");
+  if(toEl) toName = toEl.value;
+  if(fromEl) fromName = fromEl.value;
+  if(msgEl) message = msgEl.value;
+  const drawCanvas = document.getElementById("drawCanvas");
+  if(drawCanvas && drawCanvas.width){
+    drawingDataUrl = drawCanvas.toDataURL("image/png");
+  }
+}
+
+function restoreDrawing(){
+  const drawCanvas = document.getElementById("drawCanvas");
+  if(!drawCanvas || !drawingDataUrl) return;
+  const ctx = drawCanvas.getContext("2d");
+  if(!ctx) return;
+  const img = new Image();
+  img.onload = function(){
+    ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0,0,drawCanvas.width,drawCanvas.height);
+    ctx.drawImage(img, 0, 0, drawCanvas.width, drawCanvas.height);
+  };
+  img.src = drawingDataUrl;
+}
+
+function resetAll(){
+  mode = "guided";
+  selectedPrompt = 0;
+  toName = "";
+  fromName = "";
+  message = "";
+  showPreview = false;
+  tool = "brush";
+  brushColor = colors[0];
+  brushSize = 6;
+  saveNote = "";
+  drawingDataUrl = null;
+  render();
+  setTimeout(clearCanvas, 50);
+}
+
+function setMode(newMode){
+  saveStateFromInputs();
+  mode = newMode;
+  render();
+}
+
+function setPrompt(i){
+  saveStateFromInputs();
+  selectedPrompt = i;
+  render();
+}
+
+function setTool(newTool){
+  tool = newTool;
+  render();
+}
+
+function setColor(c){
+  brushColor = c;
+  tool = "brush";
+  render();
+}
+
+function setBrushSize(v){
+  brushSize = Number(v);
+  const sizeLabel = document.getElementById("brushSizeLabel");
+  if(sizeLabel) sizeLabel.textContent = String(brushSize);
+}
+
+function addSticker(s){
+  saveStateFromInputs();
+  message = message ? message + " " + s : s;
+  render();
+}
+
+function resizeCanvas(){
+  canvas = document.getElementById("drawCanvas");
+  wrap = document.getElementById("canvasWrap");
+  if(!canvas || !wrap) return;
+
+  const prev = document.createElement("canvas");
+  prev.width = canvas.width || 0;
+  prev.height = canvas.height || 0;
+  const prevCtx = prev.getContext("2d");
+  if(prevCtx && canvas.width && canvas.height){
+    prevCtx.drawImage(canvas, 0, 0);
+  }
+
+  const width = Math.max(Math.floor(wrap.clientWidth), 280);
+  const height = 300;
+  const dpr = Math.max(window.devicePixelRatio || 1, 1);
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+  canvas.width = Math.floor(width * dpr);
+  canvas.height = Math.floor(height * dpr);
+
+  const ctx = canvas.getContext("2d");
+  if(!ctx) return;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(dpr,dpr);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0,0,width,height);
+
+  if(prev.width && prev.height){
+    ctx.drawImage(prev, 0, 0, prev.width, prev.height, 0, 0, width, height);
+  } else {
+    restoreDrawing();
+  }
+}
+
+function getPoint(event){
+  const rect = canvas.getBoundingClientRect();
+  const touch = event.touches && event.touches[0];
+  const clientX = touch ? touch.clientX : event.clientX;
+  const clientY = touch ? touch.clientY : event.clientY;
+  return { x: clientX - rect.left, y: clientY - rect.top };
+}
+
+function drawLine(from, to){
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if(!ctx) return;
+  ctx.beginPath();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = brushSize;
+  ctx.strokeStyle = tool === "eraser" ? "#FFFFFF" : brushColor;
+  ctx.moveTo(from.x, from.y);
+  ctx.lineTo(to.x, to.y);
+  ctx.stroke();
+}
+
+function startDraw(event){
+  event.preventDefault();
+  drawing = true;
+  const p = getPoint(event);
+  lastPoint = p;
+  drawLine(p, p);
+}
+
+function moveDraw(event){
+  if(!drawing || !lastPoint) return;
+  event.preventDefault();
+  const p = getPoint(event);
+  drawLine(lastPoint, p);
+  lastPoint = p;
+}
+
+function endDraw(){
+  drawing = false;
+  lastPoint = null;
+  const drawCanvas = document.getElementById("drawCanvas");
+  if(drawCanvas && drawCanvas.width){
+    drawingDataUrl = drawCanvas.toDataURL("image/png");
+  }
+}
+
+function bindCanvasEvents(){
+  canvas = document.getElementById("drawCanvas");
+  if(!canvas) return;
+  canvas.addEventListener("mousedown", startDraw);
+  canvas.addEventListener("mousemove", moveDraw);
+  canvas.addEventListener("mouseup", endDraw);
+  canvas.addEventListener("mouseleave", endDraw);
+  canvas.addEventListener("touchstart", startDraw, { passive:false });
+  canvas.addEventListener("touchmove", moveDraw, { passive:false });
+  canvas.addEventListener("touchend", endDraw);
+  resizeCanvas();
+  restoreDrawing();
+}
+
+function clearCanvas(){
+  canvas = document.getElementById("drawCanvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if(!ctx) return;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  drawingDataUrl = canvas.toDataURL("image/png");
+}
+
+function goPreview(){
+  saveStateFromInputs();
+  showPreview = true;
+  render();
+}
+
+function backToEdit(){
+  showPreview = false;
+  render();
+  setTimeout(bindCanvasEvents, 50);
+}
+
+function renderPreviewCanvas(){
+  const target = document.getElementById("previewCanvas");
+  if(!target) return;
+  const dpr = Math.max(window.devicePixelRatio || 1, 1);
+  const width = Math.max(Math.floor(target.parentElement.clientWidth - 8), 280);
+  const height = 300;
+  target.style.width = width + "px";
+  target.style.height = height + "px";
+  target.width = Math.floor(width * dpr);
+  target.height = Math.floor(height * dpr);
+  const ctx = target.getContext("2d");
+  if(!ctx) return;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(dpr,dpr);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0,0,width,height);
+
+  if(drawingDataUrl){
+    const img = new Image();
+    img.onload = function(){
+      ctx.drawImage(img,0,0,width,height);
+    };
+    img.src = drawingDataUrl;
+  }
+}
+
+function saveToPhone(){
+  const previewCanvas = document.getElementById("previewCanvas");
+  if(!previewCanvas) return;
+
+  const exportCanvas = document.createElement("canvas");
+  exportCanvas.width = 1080;
+  exportCanvas.height = 1600;
+  const ctx = exportCanvas.getContext("2d");
+  if(!ctx) return;
+
+  ctx.fillStyle = "#FFFDF7";
+  ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+  ctx.fillStyle = palette.blue;
+  ctx.font = "bold 52px Arial";
+  ctx.textAlign = "right";
+  const hello = toName ? "ל" + toName : "ללוחם/ת שלי";
+  ctx.fillText(hello, 980, 120);
+
+  ctx.fillStyle = "#334155";
+  ctx.font = "38px Arial";
+  const lines = buildLetterText().split("\n");
+  let y = 210;
+  lines.forEach((line) => {
+    ctx.fillText(line || " ", 980, y);
+    y += 60;
+  });
+
+  ctx.drawImage(previewCanvas, 120, 980, 840, 420);
+
+  ctx.fillStyle = palette.pink;
+  ctx.font = "28px Arial";
+  ctx.fillText("הודעה ללוחם/ת | משפחות אנשי המילואים", 980, 1510);
+
+  const dataURL = exportCanvas.toDataURL("image/png");
+  const popup = window.open("", "_blank");
+  if (popup) {
+    popup.document.write('<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>שמירת ההודעה</title><style>body{margin:0;background:#0f172a;color:#fff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center}.wrap{max-width:720px;width:100%}img{max-width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(255,255,255,.12)}p{font-size:22px;line-height:1.8}.download{display:inline-block;margin-top:18px;background:#0F766E;color:#fff;text-decoration:none;padding:14px 22px;border-radius:14px;font-weight:700}</style></head><body><div class="wrap"><img src="' + dataURL + '" alt="ההודעה שלכם" /><p>בטלפון: לחצו לחיצה ארוכה על התמונה כדי לשמור.</p><a class="download" href="' + dataURL + '" download="message-to-fighter.png">הורדת התמונה</a></div></body></html>');
+    popup.document.close();
+    saveNote = "ההודעה נפתחה לשמירה";
+  } else {
+    window.location.href = dataURL;
+    saveNote = "נפתחה תמונה לשמירה";
+  }
+  render();
+  setTimeout(() => {
+    saveNote = "";
+    render();
+  }, 2200);
+}
+
+function renderEditor(){
+  mainPanel.innerHTML = `
+    <div class="mode-grid" style="margin-bottom:16px">
+      <button class="btn" style="background:${mode === "guided" ? "var(--pink)" : "var(--blue)"}" onclick="setMode('guided')">✨ כתיבה מודרכת</button>
+      <button class="btn" style="background:${mode === "free" ? "var(--pink)" : "var(--blue)"}" onclick="setMode('free')">✍️ כתיבה חופשית</button>
+    </div>
+
+    ${mode === "guided" ? `
+      <div class="soft-card">
+        <div class="section-title" style="color:var(--pink)">רעיונות להתחלה</div>
+        ${guidedPrompts.map((prompt, i) => `<button class="prompt-btn ${selectedPrompt === i ? "active" : ""}" onclick="setPrompt(${i})">${prompt}</button>`).join("")}
+      </div>
+    ` : ""}
+
+    <div class="card">
+      <label class="label">למי כותבים?</label>
+      <input id="toName" value="${escapeHtml(toName)}" placeholder="למשל: לאמא, לאבא, לאורי, לנועה" />
+    </div>
+
+    <div class="card">
+      <div class="label">${mode === "guided" ? "אפשר לכתוב לפי הרעיון שבחרתם" : "כתבו חופשי מהלב"}</div>
+      ${mode === "guided" ? `<div class="soft-card" style="margin-bottom:12px"><div class="body-text"><strong>רעיון מנחה:</strong> ${guidedPrompts[selectedPrompt]}</div></div>` : ""}
+      <div class="helper" style="margin-bottom:10px">${helperText()}</div>
+      <textarea id="message" placeholder="כתבו כאן את ההודעה...">${escapeHtml(message)}</textarea>
+    </div>
+
+    <div class="card">
+      <label class="label">ממי ההודעה?</label>
+      <input id="fromName" value="${escapeHtml(fromName)}" placeholder="למשל: אמא, אבא, הילדים, המשפחה בבית" />
+    </div>
+
+    <div class="card">
+      <div class="tool-title">🎨 אזור ציור קטן</div>
+      <div class="colors">
+        ${colors.map(c => `<button class="color-btn ${brushColor === c && tool === "brush" ? "active" : ""}" style="background:${c}" onclick="setColor('${c}')"></button>`).join("")}
+      </div>
+      <div class="tool-grid" style="margin-bottom:12px">
+        <button class="small-btn" style="background:${tool === "brush" ? "var(--pink)" : "var(--blue)"}" onclick="setTool('brush')">🖌️ מברשת</button>
+        <button class="small-btn" style="background:${tool === "eraser" ? "var(--pink)" : "var(--blue)"}" onclick="setTool('eraser')">🧽 מחק</button>
+      </div>
+      <div class="label" style="font-size:16px">עובי הקו: <span id="brushSizeLabel">${brushSize}</span></div>
+      <input id="brushSize" type="range" min="2" max="18" value="${brushSize}" oninput="setBrushSize(this.value)" style="width:100%;margin-bottom:14px" />
+      <div class="stickers">
+        ${stickers.map(s => `<button class="sticker-btn" onclick="addSticker('${s}')">${s}</button>`).join("")}
+      </div>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="drawCanvas"></canvas></div>
+      <button class="small-btn" style="background:var(--teal);margin-top:14px" onclick="clearCanvas()">ניקוי הציור</button>
+    </div>
+
+    <div class="dashed">
+      <div class="dashed-title">חשוב לזכור</div>
+      <div class="helper" style="margin-top:10px">לא צריך לכתוב מושלם. גם כמה מילים קצרות, לב מצויר קטן, או מסר של בית ואהבה — יכולים להיות מאוד משמעותיים ללוחם/ת.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" style="background:var(--pink)" onclick="goPreview()">👁️ לתצוגה</button>
+      <button class="btn" style="background:var(--teal)" onclick="resetAll()">↺ איפוס</button>
+    </div>
+  `;
+  setTimeout(bindCanvasEvents, 50);
+}
+
+function renderPreview(){
+  mainPanel.innerHTML = `
+    <div class="preview-banner">
+      <div class="preview-row">
+        <div class="preview-icon">💛</div>
+        <div>
+          <div class="preview-small">תצוגת ההודעה</div>
+          <div class="preview-big">בית, אהבה וחיזוק מרחוק</div>
+        </div>
+      </div>
+      <div class="preview-text" style="margin-top:12px;color:rgba(255,255,255,.95)">אפשר לשמור את ההודעה כתמונה ולשלוח בטלפון.</div>
+    </div>
+
+    <div class="letter-box">
+      <div class="letter-content">${escapeHtml(buildLetterText())}</div>
+    </div>
+
+    <div class="canvas-wrap" style="margin-top:16px">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+
+    ${saveNote ? `<div class="save-note">${saveNote}</div>` : ""}
+
+    <div class="actions" style="margin-top:16px">
+      <button class="btn" style="background:var(--blue)" onclick="backToEdit()">חזרה לעריכה</button>
+      <button class="btn" style="background:var(--teal)" onclick="saveToPhone()">⬇️ שמירה לטלפון</button>
+    </div>
+  `;
+  setTimeout(renderPreviewCanvas, 50);
+}
+
+function render(){
+  if(showPreview) renderPreview();
+  else renderEditor();
+}
+
+window.setMode = setMode;
+window.setPrompt = setPrompt;
+window.setTool = setTool;
+window.setColor = setColor;
+window.setBrushSize = setBrushSize;
+window.addSticker = addSticker;
+window.clearCanvas = clearCanvas;
+window.goPreview = goPreview;
+window.backToEdit = backToEdit;
+window.resetAll = resetAll;
+window.saveToPhone = saveToPhone;
+window.addEventListener("resize", () => {
+  if(!showPreview) resizeCanvas();
+  else renderPreviewCanvas();
+});
+
+render();
+</script>
+</body>
+</html>
